@@ -33,7 +33,7 @@ jobs:
         shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       # --worktree is not optional: the file these defects edit is the harness applying the
       # edit, and bash reads a script as it executes it. T_CHECK_NESTED=1 leaves out the
       # gate's own planted-defect pass, which would otherwise run inside every mutant
@@ -52,7 +52,7 @@ jobs:
         shard: [1, 2]
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: one shard of the lint half
         run: nix develop --no-write-lock-file -c ./t.sh falsify --worktree --shard "$((SHARD_INDEX + 1))/$SHARD_TOTAL" lint/ -- env T_CHECK_NESTED=1 ./check.sh lint
         env:
